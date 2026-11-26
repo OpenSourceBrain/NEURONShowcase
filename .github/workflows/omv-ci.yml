@@ -14,31 +14,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ "3.9", "3.11" ]
+        python-version: [ "3.10", "3.12" ]
         engine:
            - "PyNEURON:7.8.2"
-           - "PyNEURON:8.0.0"
            - "PyNEURON:8.1.0"
            - "PyNEURON:8.2.2"
+           - "PyNEURON:8.2.7"
            - "PyNEURON:9.0.0"
-        runs-on: [ubuntu-22.04, macos-latest ]
+        runs-on: [ ubuntu-latest, ubuntu-24.04, ubuntu-22.04, macos-latest ]
         exclude:
           - runs-on: "macos-latest"
             engine: "PyNEURON:7.8.2"
-          - python-version: "3.11"
+          - python-version: "3.10"
+            engine: "PyNEURON:7.8.2" 
+          - python-version: "3.12"
             engine: "PyNEURON:7.8.2"
-          - python-version: "3.11"
-            engine: "PyNEURON:8.0.0"
-          - runs-on: "macos-latest"
-            engine: "PyNEURON:8.0.0"
-          - python-version: "3.11"
+          - python-version: "3.12"
+            engine: "PyNEURON:8.1.0"
+          - runs-on: "ubuntu-latest"
             engine: "PyNEURON:8.1.0"
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up Python  ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version:  ${{ matrix.python-version }}
 
@@ -48,7 +48,8 @@ jobs:
         brew install hdf5
 
     - name: Install OMV
-      run: |
+      run: |        
+        pip install setuptools==80 # needed for py 3.12
         pip install git+https://github.com/OpenSourceBrain/osb-model-validation
         pip install scipy sympy matplotlib "cython<3.1.0" pandas tables
 

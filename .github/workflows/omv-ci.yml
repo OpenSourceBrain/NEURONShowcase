@@ -19,7 +19,7 @@ jobs:
            - "PyNEURON:7.8.2"
            - "PyNEURON:8.2.7"
            - "PyNEURON:9.0.1"
-        runs-on: [ ubuntu-24.04, ubuntu-22.04, macos-latest ]
+        runs-on: [ ubuntu-latest, ubuntu-24.04, ubuntu-22.04, macos-latest ]
         exclude:
           - runs-on: "macos-latest"
             engine: "PyNEURON:7.8.2"
@@ -45,7 +45,7 @@ jobs:
 
     - name: Install OMV
       run: |        
-        pip install setuptools==80 # needed for py 3.12
+        pip install setuptools==80 # needed for py 3.12+
         pip install git+https://github.com/OpenSourceBrain/osb-model-validation
         pip install scipy sympy matplotlib "cython<3.1.0" pandas tables
 
